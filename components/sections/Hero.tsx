@@ -64,10 +64,6 @@ export default function Hero() {
     return () => gsapCtxRef.current?.revert();
   }, []);
 
-  const scrollToNext = () => {
-    document.getElementById("bismillah")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden"
@@ -109,7 +105,7 @@ export default function Hero() {
       {/* Main content */}
       <div
         ref={titleRef}
-        className="relative z-10 flex flex-col items-center gap-4 px-6 text-center"
+        className="relative z-10 flex flex-col items-center gap-3 px-6 text-center"
       >
         {/* "Walima Reception of" */}
         <motion.p
@@ -128,7 +124,7 @@ export default function Hero() {
             {[GROOM_LINE1, GROOM_LINE2].map((word, i) => (
               <span
                 key={i}
-                className="hero-word inline-block text-4xl sm:text-6xl lg:text-7xl"
+                className="hero-word inline-block text-5xl sm:text-7xl lg:text-[5.5rem]"
                 style={{
                   fontFamily: "var(--font-great-vibes)",
                   opacity: 0,
@@ -149,7 +145,7 @@ export default function Hero() {
             style={{ background: "rgba(176,128,48,0.3)" }}
           />
           <span
-            className="text-3xl leading-none"
+            className="text-4xl leading-none"
             style={{ fontFamily: "var(--font-great-vibes)", color: "var(--gold)" }}
           >
             &amp;
@@ -166,7 +162,7 @@ export default function Hero() {
             {[BRIDE_LINE1, BRIDE_LINE2].map((word, i) => (
               <span
                 key={i}
-                className="hero-word inline-block text-4xl sm:text-6xl lg:text-7xl"
+                className="hero-word inline-block text-5xl sm:text-7xl lg:text-[5.5rem]"
                 style={{
                   fontFamily: "var(--font-great-vibes)",
                   opacity: 0,
@@ -197,7 +193,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.5 }}
-          className="flex flex-col items-center gap-3 mt-3"
+          className="flex flex-col items-center gap-2"
         >
           <GoldDivider className="w-52" />
           <p
@@ -215,38 +211,6 @@ export default function Hero() {
           <GoldDivider className="w-52 mt-1" />
         </motion.div>
 
-        {/* CTA */}
-        <motion.button
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.9 }}
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.97 }}
-          onClick={scrollToNext}
-          className="mt-4 px-8 py-3 text-xs tracking-[0.28em] uppercase cursor-pointer transition-all duration-500"
-          style={{
-            fontFamily: "var(--font-cinzel)",
-            border: "1px solid rgba(176,128,48,0.35)",
-            color: "var(--text-muted)",
-            background: "transparent",
-          }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.borderColor =
-              "rgba(176,128,48,0.65)";
-            (e.currentTarget as HTMLButtonElement).style.background =
-              "rgba(176,128,48,0.05)";
-            (e.currentTarget as HTMLButtonElement).style.color = "var(--text)";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLButtonElement).style.borderColor =
-              "rgba(176,128,48,0.35)";
-            (e.currentTarget as HTMLButtonElement).style.background = "transparent";
-            (e.currentTarget as HTMLButtonElement).style.color =
-              "var(--text-muted)";
-          }}
-        >
-          View Invitation
-        </motion.button>
       </div>
 
       {/* Scroll indicator */}

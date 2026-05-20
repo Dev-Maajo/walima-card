@@ -36,7 +36,7 @@ export default function EventDetails() {
   return (
     <section
       ref={ref}
-      className="relative py-24 md:py-32 px-6 overflow-hidden"
+      className="relative py-16 md:py-24 px-6 overflow-hidden"
       style={{ background: "var(--ivory)" }}
     >
       {/* Subtle dot pattern */}
@@ -56,7 +56,7 @@ export default function EventDetails() {
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-center mb-14 flex flex-col items-center gap-4"
+          className="text-center mb-10 flex flex-col items-center gap-4"
         >
           <motion.p
             variants={fadeInUp}
@@ -79,7 +79,7 @@ export default function EventDetails() {
           <GoldDivider className="w-52 mt-1" />
           <motion.p
             variants={fadeInUp}
-            className="text-sm sm:text-base max-w-md leading-relaxed italic mt-1"
+            className="text-base max-w-md leading-relaxed italic mt-1"
             style={{ fontFamily: "var(--font-cormorant)", color: "var(--text-light)" }}
           >
             The families of Shaikh and Qureshi request the honour of your
@@ -98,7 +98,7 @@ export default function EventDetails() {
             <motion.div
               key={i}
               variants={scaleIn}
-              className="glass-card p-8 flex flex-col items-center text-center gap-4 group transition-all duration-500 hover:shadow-[0_8px_32px_rgba(176,128,48,0.12)]"
+              className="glass-card p-6 sm:p-8 flex flex-col items-center text-center gap-3 group transition-all duration-500 hover:shadow-[0_8px_32px_rgba(176,128,48,0.12)]"
             >
               <span
                 className="text-2xl transition-transform duration-500 group-hover:scale-110"
@@ -133,7 +133,7 @@ export default function EventDetails() {
                 {d.secondary}
               </p>
               <p
-                className="text-xs italic"
+                className="text-sm italic"
                 style={{ fontFamily: "var(--font-cormorant)", color: "var(--text-light)" }}
               >
                 {d.tertiary}
@@ -147,7 +147,7 @@ export default function EventDetails() {
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="mt-16 flex flex-col items-center gap-6 text-center"
+          className="mt-12 flex flex-col items-center gap-5 text-center"
         >
           <GoldDivider className="w-52" />
 

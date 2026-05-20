@@ -12,7 +12,7 @@ export default function Bismillah() {
     <section
       id="bismillah"
       ref={ref}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden py-28 px-6"
+      className="relative overflow-hidden py-20 md:py-28 px-6"
       style={{ background: "var(--ivory-deep)" }}
     >
       {/* Ambient glow */}
@@ -37,7 +37,7 @@ export default function Bismillah() {
         variants={staggerContainer}
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
-        className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center gap-10"
+        className="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center gap-7"
       >
         {/* Label */}
         <motion.p
@@ -106,7 +106,7 @@ export default function Bismillah() {
         {/* Translation */}
         <motion.p
           variants={fadeInUp}
-          className="text-sm sm:text-base leading-relaxed italic max-w-xl"
+          className="text-base leading-relaxed italic max-w-xl"
           style={{ fontFamily: "var(--font-cormorant)", color: "var(--text-light)" }}
         >
           &ldquo;And of His signs is that He created for you from yourselves mates that

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 export default function Footer() {
   return (
     <footer
-      className="relative py-16 px-6 overflow-hidden"
+      className="relative py-14 px-6 overflow-hidden"
       style={{ background: "var(--ivory)" }}
     >
       {/* Top border */}

@@ -30,7 +30,7 @@ function CountUnit({ value, label }: { value: number; label: string }) {
   return (
     <motion.div
       variants={scaleIn}
-      className="flex flex-col items-center gap-3 glass-card px-5 py-6 sm:px-8 sm:py-8 min-w-[72px] sm:min-w-[90px]"
+      className="flex flex-col items-center gap-3 glass-card px-6 py-7 sm:px-9 sm:py-8 min-w-[80px] sm:min-w-[96px]"
     >
       {/* Animate the number on every tick */}
       <motion.span
@@ -38,7 +38,7 @@ function CountUnit({ value, label }: { value: number; label: string }) {
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.32, ease: "easeOut" }}
-        className="text-3xl sm:text-4xl md:text-5xl tabular-nums"
+        className="text-4xl sm:text-5xl tabular-nums"
         style={{
           fontFamily: "var(--font-cinzel)",
           fontWeight: 500,
@@ -99,7 +99,7 @@ export default function Countdown() {
   return (
     <section
       ref={ref}
-      className="relative py-24 md:py-28 px-6 overflow-hidden"
+      className="relative py-16 md:py-24 px-6 overflow-hidden"
       style={{ background: "var(--ivory)" }}
     >
       {/* Ambient glow */}
@@ -165,7 +165,7 @@ export default function Countdown() {
           ) : (
             <motion.div
               variants={staggerContainer}
-              className="flex gap-3 sm:gap-5 flex-wrap justify-center"
+              className="flex gap-3 sm:gap-4 flex-wrap justify-center"
             >
               {UNITS.map((unit) => (
                 <CountUnit

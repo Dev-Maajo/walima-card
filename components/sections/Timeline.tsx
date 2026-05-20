@@ -63,7 +63,7 @@ function EventCard({ event }: { event: (typeof events)[number] }) {
         {event.date}
       </p>
       <p
-        className="text-sm leading-relaxed"
+        className="text-base leading-relaxed"
         style={{ fontFamily: "var(--font-cormorant)", color: "var(--text-light)" }}
       >
         {event.description}
@@ -171,7 +171,7 @@ export default function Timeline() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-24 md:py-32 px-6 overflow-hidden"
+      className="relative py-16 md:py-24 px-6 overflow-hidden"
       style={{ background: "var(--ivory-deep)" }}
     >
       <div className="absolute top-0 inset-x-0 section-divider" aria-hidden="true" />
@@ -183,7 +183,7 @@ export default function Timeline() {
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-center mb-16 flex flex-col items-center gap-4"
+          className="text-center mb-12 flex flex-col items-center gap-4"
         >
           <motion.p
             variants={fadeInUp}
@@ -225,7 +225,7 @@ export default function Timeline() {
             />
           </div>
 
-          <div className="flex flex-col gap-10 md:gap-14">
+          <div className="flex flex-col gap-8 md:gap-12">
             {events.map((event, i) => (
               <TimelineItem key={i} event={event} index={i} />
             ))}

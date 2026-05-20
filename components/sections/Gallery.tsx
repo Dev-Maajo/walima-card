@@ -5,104 +5,108 @@ import { motion, useInView } from "framer-motion";
 import { staggerContainer, fadeInUp, scaleIn } from "@/lib/animations";
 import GoldDivider from "@/components/ui/GoldDivider";
 
-// Evocative labels and warm gradient palettes for Islamic luxury aesthetic
-const tiles = [
-  {
-    label: "Geometric Artistry",
-    gradient: "linear-gradient(145deg, #f0ead8 0%, #e8d9b0 50%, #f0ead8 100%)",
-    pattern: "geometric",
-    span: "md:col-span-1 md:row-span-2",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    label: "Floral Grace",
-    gradient: "linear-gradient(135deg, #f5eedc 0%, #eddfc0 60%, #f5eedc 100%)",
-    pattern: "floral",
-    span: "",
-    aspect: "aspect-square",
-  },
-  {
-    label: "Arched Halls",
-    gradient: "linear-gradient(160deg, #eee5cc 0%, #e2d5ae 50%, #eee5cc 100%)",
-    pattern: "arch",
-    span: "",
-    aspect: "aspect-square",
-  },
-  {
-    label: "Lattice & Light",
-    gradient: "linear-gradient(120deg, #f2eadb 0%, #e5d8b8 50%, #f2eadb 100%)",
-    pattern: "lattice",
-    span: "",
-    aspect: "aspect-square",
-  },
-  {
-    label: "Marble & Gold",
-    gradient: "linear-gradient(150deg, #f0e8d0 0%, #ead4a0 50%, #f0e8d0 100%)",
-    pattern: "marble",
-    span: "md:col-span-1 md:row-span-2",
-    aspect: "aspect-[3/4]",
-  },
-  {
-    label: "Calligraphy",
-    gradient: "linear-gradient(130deg, #ede5d0 0%, #e2d6b6 60%, #ede5d0 100%)",
-    pattern: "calligraphy",
-    span: "",
-    aspect: "aspect-square",
-  },
-];
-
-// Subtle Islamic-inspired SVG patterns per tile type
-function Pattern({ type }: { type: string }) {
-  if (type === "geometric") {
-    return (
-      <svg className="absolute inset-0 w-full h-full opacity-[0.22]" aria-hidden="true">
-        <defs>
-          <pattern id="geo" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-            <polygon points="20,2 38,12 38,28 20,38 2,28 2,12" fill="none" stroke="rgba(140,100,30,0.7)" strokeWidth="0.8"/>
-            <line x1="20" y1="2" x2="20" y2="38" stroke="rgba(140,100,30,0.3)" strokeWidth="0.4"/>
-            <line x1="2" y1="20" x2="38" y2="20" stroke="rgba(140,100,30,0.3)" strokeWidth="0.4"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#geo)"/>
-      </svg>
-    );
-  }
-  if (type === "lattice") {
-    return (
-      <svg className="absolute inset-0 w-full h-full opacity-[0.2]" aria-hidden="true">
-        <defs>
-          <pattern id="lat" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-            <circle cx="12" cy="12" r="4" fill="none" stroke="rgba(140,100,30,0.8)" strokeWidth="0.7"/>
-            <line x1="0" y1="12" x2="24" y2="12" stroke="rgba(140,100,30,0.3)" strokeWidth="0.4"/>
-            <line x1="12" y1="0" x2="12" y2="24" stroke="rgba(140,100,30,0.3)" strokeWidth="0.4"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#lat)"/>
-      </svg>
-    );
-  }
-  if (type === "arch") {
-    return (
-      <svg className="absolute inset-0 w-full h-full opacity-[0.18]" aria-hidden="true">
-        <defs>
-          <pattern id="arc" x="0" y="0" width="60" height="80" patternUnits="userSpaceOnUse">
-            <path d="M10 80 L10 40 Q30 10 50 40 L50 80" fill="none" stroke="rgba(140,100,30,0.7)" strokeWidth="0.9"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#arc)"/>
-      </svg>
-    );
-  }
-  // Calligraphy / floral / marble — single star motif
+// Genuine 8-pointed Islamic star medallion
+// Constructed from two overlapping squares (S1 axis-aligned, S2 rotated 45°),
+// both centered at (200,200) with corner radius 99. The 16-vertex star polygon
+// alternates between the 8 outer tips and the 8 edge-intersection notches.
+function StarMedallion() {
   return (
-    <svg className="absolute inset-0 w-full h-full opacity-[0.14]" aria-hidden="true">
+    <svg
+      viewBox="0 0 400 400"
+      className="absolute inset-0 w-full h-full"
+      aria-hidden="true"
+      style={{ opacity: 0.18 }}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      {/* Outer frame circles */}
+      <circle cx="200" cy="200" r="175" fill="none" stroke="rgba(140,100,30,1)" strokeWidth="0.7" />
+      <circle cx="200" cy="200" r="145" fill="none" stroke="rgba(140,100,30,1)" strokeWidth="0.35" strokeDasharray="3 7" />
+
+      {/* The two overlapping squares */}
+      <rect x="130" y="130" width="140" height="140" fill="none" stroke="rgba(140,100,30,1)" strokeWidth="0.55" />
+      <rect x="130" y="130" width="140" height="140" fill="none" stroke="rgba(140,100,30,1)" strokeWidth="0.55" transform="rotate(45 200 200)" />
+
+      {/* Inner octagon (intersection region) */}
+      <polygon
+        points="171,130 229,130 270,171 270,229 229,270 171,270 130,229 130,171"
+        fill="rgba(176,128,48,0.1)"
+        stroke="rgba(140,100,30,1)"
+        strokeWidth="0.5"
+      />
+
+      {/* 8-pointed star */}
+      <polygon
+        points="130,130 171,130 200,101 229,130 270,130 270,171 299,200 270,229 270,270 229,270 200,299 171,270 130,270 130,229 101,200 130,171"
+        fill="rgba(201,168,76,0.07)"
+        stroke="rgba(140,100,30,1)"
+        strokeWidth="1.4"
+        strokeLinejoin="miter"
+      />
+
+      {/* Axis and diagonal guide lines */}
+      <line x1="200" y1="25" x2="200" y2="375" stroke="rgba(140,100,30,1)" strokeWidth="0.3" />
+      <line x1="25" y1="200" x2="375" y2="200" stroke="rgba(140,100,30,1)" strokeWidth="0.3" />
+      <line x1="64" y1="64" x2="336" y2="336" stroke="rgba(140,100,30,1)" strokeWidth="0.2" />
+      <line x1="336" y1="64" x2="64" y2="336" stroke="rgba(140,100,30,1)" strokeWidth="0.2" />
+
+      {/* Center point */}
+      <circle cx="200" cy="200" r="9" fill="none" stroke="rgba(140,100,30,1)" strokeWidth="0.8" />
+      <circle cx="200" cy="200" r="3.5" fill="rgba(176,128,48,1)" />
+    </svg>
+  );
+}
+
+// Fine girih-lattice: diamond (tilted square) tiling — a core Islamic geometric motif
+function GirihPattern() {
+  return (
+    <svg className="absolute inset-0 w-full h-full" aria-hidden="true" style={{ opacity: 0.16 }}>
       <defs>
-        <pattern id={`star-${type}`} x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
-          <path d="M24 6L27 18H39L29.5 25L33 37L24 30L15 37L18.5 25L9 18H21Z"
-            fill="rgba(140,100,30,0.5)" stroke="rgba(140,100,30,0.4)" strokeWidth="0.5"/>
+        <pattern id="gallery-girih" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse">
+          {/* Diamond centered at (24,24) with vertices at edge midpoints */}
+          <rect
+            x="7.05" y="7.05" width="33.9" height="33.9"
+            fill="none"
+            stroke="rgba(140,100,30,1)"
+            strokeWidth="0.85"
+            transform="rotate(45 24 24)"
+          />
+          {/* Corner dots where adjacent diamonds meet */}
+          <circle cx="0"  cy="24" r="1.8" fill="rgba(140,100,30,0.9)" />
+          <circle cx="48" cy="24" r="1.8" fill="rgba(140,100,30,0.9)" />
+          <circle cx="24" cy="0"  r="1.8" fill="rgba(140,100,30,0.9)" />
+          <circle cx="24" cy="48" r="1.8" fill="rgba(140,100,30,0.9)" />
         </pattern>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#star-${type})`}/>
+      <rect width="100%" height="100%" fill="url(#gallery-girih)" />
+    </svg>
+  );
+}
+
+// Pointed arch / mihrab repeat — the iconic arched niche of Islamic architecture
+function ArchPattern() {
+  return (
+    <svg className="absolute inset-0 w-full h-full" aria-hidden="true" style={{ opacity: 0.15 }}>
+      <defs>
+        <pattern id="gallery-mihrab" x="0" y="0" width="64" height="90" patternUnits="userSpaceOnUse">
+          {/* Outer pointed arch — cubic bezier meeting at apex */}
+          <path
+            d="M8 90 L8 52 C8 8 32 2 32 2 C32 2 56 8 56 52 L56 90"
+            fill="none"
+            stroke="rgba(140,100,30,1)"
+            strokeWidth="1.1"
+          />
+          {/* Inner arch line */}
+          <path
+            d="M15 90 L15 56 C15 22 32 14 32 14 C32 14 49 22 49 56 L49 90"
+            fill="none"
+            stroke="rgba(140,100,30,0.5)"
+            strokeWidth="0.45"
+          />
+          {/* Keystone dot at apex */}
+          <circle cx="32" cy="4.5" r="2.5" fill="rgba(140,100,30,0.65)" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#gallery-mihrab)" />
     </svg>
   );
 }
@@ -114,7 +118,7 @@ export default function Gallery() {
   return (
     <section
       ref={ref}
-      className="relative py-24 md:py-32 px-6 overflow-hidden"
+      className="relative py-16 md:py-24 px-6 overflow-hidden"
       style={{ background: "var(--ivory)" }}
     >
       <div className="max-w-5xl mx-auto">
@@ -123,95 +127,143 @@ export default function Gallery() {
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-center mb-14 flex flex-col items-center gap-4"
+          className="text-center mb-10 flex flex-col items-center gap-3"
         >
           <motion.p
             variants={fadeInUp}
             className="text-xs tracking-[0.42em] uppercase"
             style={{ fontFamily: "var(--font-cinzel)", color: "var(--gold)" }}
           >
-            Aesthetic Gallery
+            14th November 2026 · Mumbai
           </motion.p>
           <motion.h2
             variants={fadeInUp}
             className="text-3xl sm:text-4xl"
             style={{ fontFamily: "var(--font-cinzel)", fontWeight: 400, color: "var(--text)" }}
           >
-            The Venue
+            An Evening of Blessings
           </motion.h2>
           <GoldDivider className="w-52" />
-          <motion.p
-            variants={fadeInUp}
-            className="text-sm italic max-w-sm"
-            style={{ fontFamily: "var(--font-cormorant)", color: "var(--text-light)" }}
-          >
-            Halai Memon Jamatkhana — a space of elegance, heritage, and warmth
-          </motion.p>
         </motion.div>
 
-        {/* Grid */}
+        {/* 3-panel ornamental grid */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 md:auto-rows-[190px]"
+          className="grid grid-cols-1 md:grid-cols-[1.55fr_1fr] gap-4 md:auto-rows-[230px]"
         >
-          {tiles.map((tile, i) => (
-            <motion.div
-              key={i}
-              variants={scaleIn}
-              className={`relative overflow-hidden cursor-default group ${tile.span} ${tile.aspect} md:aspect-auto`}
+          {/* Panel 1 — featured: Islamic star medallion + couple names */}
+          <motion.div
+            variants={scaleIn}
+            className="relative overflow-hidden md:row-span-2 aspect-[4/3] md:aspect-auto"
+            style={{
+              borderRadius: "16px",
+              border: "1px solid rgba(176,128,48,0.22)",
+              background: "linear-gradient(160deg, #f2ebd8 0%, #e8d49a 45%, #f2ebd8 100%)",
+              boxShadow: "0 6px 32px rgba(0,0,0,0.07)",
+            }}
+          >
+            <StarMedallion />
+
+            {/* Warm radial glow */}
+            <div
+              className="absolute inset-0 pointer-events-none"
               style={{
-                border: "1px solid rgba(176,128,48,0.14)",
-                boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
+                background:
+                  "radial-gradient(ellipse at 50% 48%, rgba(201,168,76,0.18) 0%, transparent 60%)",
               }}
-            >
-              {/* Background gradient */}
-              <div
-                className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.03]"
-                style={{ background: tile.gradient }}
-              />
+            />
 
-              {/* Pattern overlay */}
-              <Pattern type={tile.pattern} />
-
-              {/* Hover shimmer */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-600 pointer-events-none"
+            {/* Content overlay */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-8 text-center">
+              <p
+                className="arabic text-xl"
+                style={{ color: "var(--gold)", opacity: 0.72, lineHeight: 1.8 }}
+              >
+                بَارَكَ اللَّهُ لَكُمَا
+              </p>
+              <p
+                className="mt-1"
                 style={{
-                  background:
-                    "linear-gradient(135deg, rgba(201,168,76,0.08) 0%, transparent 55%)",
+                  fontFamily: "var(--font-great-vibes)",
+                  fontSize: "clamp(1.9rem, 5vw, 2.75rem)",
+                  color: "var(--text)",
+                  textShadow: "0 2px 22px rgba(176,128,48,0.22)",
+                  lineHeight: 1.3,
                 }}
-              />
-
-              {/* Border hover highlight */}
-              <div
-                className="absolute inset-0 transition-all duration-500 pointer-events-none"
-                style={{
-                  border: "1px solid rgba(176,128,48,0.08)",
-                  boxShadow: "inset 0 0 0 0 rgba(176,128,48,0)",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor =
-                    "rgba(176,128,48,0.28)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLDivElement).style.borderColor =
-                    "rgba(176,128,48,0.08)";
-                }}
-              />
-
-              {/* Label */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <p
-                  className="text-xs tracking-[0.25em] uppercase opacity-35 group-hover:opacity-55 transition-opacity duration-400"
-                  style={{ fontFamily: "var(--font-cinzel)", color: "var(--gold-dark)" }}
-                >
-                  {tile.label}
-                </p>
+              >
+                Mohd Maaz &amp; Misba
+              </p>
+              <div className="flex items-center gap-3 w-28 my-1">
+                <div className="flex-1 h-px" style={{ background: "rgba(176,128,48,0.32)" }} />
+                <div
+                  className="w-1.5 h-1.5 shrink-0"
+                  style={{ background: "var(--gold-accent)", transform: "rotate(45deg)" }}
+                />
+                <div className="flex-1 h-px" style={{ background: "rgba(176,128,48,0.32)" }} />
               </div>
-            </motion.div>
-          ))}
+              <p
+                className="tracking-[0.25em] uppercase"
+                style={{
+                  fontFamily: "var(--font-cinzel)",
+                  color: "var(--gold-dark)",
+                  fontSize: "10px",
+                }}
+              >
+                Walima Reception · 14 November 2026
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Panel 2 — girih lattice */}
+          <motion.div
+            variants={scaleIn}
+            className="relative overflow-hidden aspect-[3/2] md:aspect-auto"
+            style={{
+              borderRadius: "16px",
+              border: "1px solid rgba(176,128,48,0.16)",
+              background: "linear-gradient(135deg, #f5edda 0%, #eee0bc 100%)",
+              boxShadow: "0 2px 14px rgba(0,0,0,0.04)",
+            }}
+          >
+            <GirihPattern />
+            {/* Center diamond ornament */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div
+                className="w-9 h-9"
+                style={{
+                  border: "1px solid rgba(176,128,48,0.28)",
+                  background: "rgba(201,168,76,0.07)",
+                  transform: "rotate(45deg)",
+                }}
+              />
+            </div>
+          </motion.div>
+
+          {/* Panel 3 — pointed arch */}
+          <motion.div
+            variants={scaleIn}
+            className="relative overflow-hidden aspect-[3/2] md:aspect-auto"
+            style={{
+              borderRadius: "16px",
+              border: "1px solid rgba(176,128,48,0.16)",
+              background: "linear-gradient(145deg, #efe8d2 0%, #e3d3aa 100%)",
+              boxShadow: "0 2px 14px rgba(0,0,0,0.04)",
+            }}
+          >
+            <ArchPattern />
+            {/* Center circular ornament */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div
+                className="w-7 h-7 rounded-full"
+                style={{
+                  border: "1px solid rgba(176,128,48,0.28)",
+                  background: "rgba(201,168,76,0.07)",
+                }}
+              />
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

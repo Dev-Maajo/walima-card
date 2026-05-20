@@ -16,7 +16,7 @@
   /* Text tones — warm, never pure black */
   --color-text:        #1A1208;
   --color-text-muted:  #5A4A32;
-  --color-text-light:  #8A7A62;
+  --color-text-light:  #6E5D48;
 }
 
 :root {
@@ -29,7 +29,7 @@
   --gold-light:     #D4AF55;
   --text:           #1A1208;
   --text-muted:     #5A4A32;
-  --text-light:     #8A7A62;
+  --text-light:     #6E5D48;
 }
 
 * {
@@ -46,6 +46,9 @@ body {
   background: var(--ivory);
   color: var(--text);
   overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Thin luxury scrollbar — gold on ivory */

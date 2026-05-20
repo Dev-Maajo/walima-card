@@ -12,7 +12,7 @@ export default function Dua() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[85vh] flex items-center justify-center py-28 px-6 overflow-hidden"
+      className="relative py-20 md:py-28 px-6 overflow-hidden"
       style={{ background: "var(--ivory-deep)" }}
     >
       <div className="absolute top-0 inset-x-0 section-divider" aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function Dua() {
         variants={staggerContainer}
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
-        className="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center gap-9"
+        className="relative z-10 max-w-2xl mx-auto text-center flex flex-col items-center gap-7"
       >
         {/* Label */}
         <motion.p
@@ -99,7 +99,7 @@ export default function Dua() {
         {/* Transliteration */}
         <motion.p
           variants={fadeInUp}
-          className="text-sm sm:text-base leading-loose"
+          className="text-base leading-loose"
           style={{
             fontFamily: "var(--font-cormorant)",
             fontStyle: "italic",
@@ -114,7 +114,7 @@ export default function Dua() {
         {/* Translation */}
         <motion.p
           variants={fadeInUp}
-          className="text-sm sm:text-base leading-relaxed max-w-lg"
+          className="text-base leading-relaxed max-w-lg"
           style={{ fontFamily: "var(--font-cormorant)", color: "var(--text-light)" }}
         >
           &ldquo;Our Lord, grant us from among our wives and offspring comfort to our
@@ -133,10 +133,10 @@ export default function Dua() {
         {/* Closing note */}
         <motion.div
           variants={fadeInUp}
-          className="w-full mt-2 p-7 glass-card text-center"
+          className="w-full mt-1 p-6 glass-card text-center"
         >
           <p
-            className="text-sm leading-loose italic"
+            className="text-base leading-loose italic"
             style={{ fontFamily: "var(--font-cormorant)", color: "var(--text-light)" }}
           >
             Your presence, prayers, and blessings would be our greatest honour.
